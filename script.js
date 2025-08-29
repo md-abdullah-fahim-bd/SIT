@@ -1,4 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Typewriter effect
+    function typewriter(element, text, speed = 150, callback) {
+        let i = 0;
+        element.innerHTML = ""; // Clear existing content
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else if (callback) {
+                callback();
+            }
+        }
+        type();
+    }
+
+    const heading = document.getElementById('typewriter-heading');
+    const textToType = "Welcome to my Portfolio";
+
+    // Hide cursor after typing is done
+    typewriter(heading, textToType, 150, () => {
+        heading.classList.add('typing-done');
+    });
+
+
     const sections = document.querySelectorAll('section');
 
     const observerOptions = {
