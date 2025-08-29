@@ -19,4 +19,28 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => {
         observer.observe(section);
     });
+
+    const tiltSections = document.querySelectorAll('section');
+
+    tiltSections.forEach(section => {
+        section.addEventListener('mousemove', (e) => {
+            if (!section.classList.contains('visible')) return;
+
+            const { width, height, left, top } = section.getBoundingClientRect();
+            const x = e.clientX - left;
+            const y = e.clientY - top;
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -8; // Max rotation
+            const rotateY = ((x - centerX) / centerX) * 8;
+
+            section.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+        });
+
+        section.addEventListener('mouseleave', () => {
+            section.style.transform = ''; // Revert to stylesheet's transform
+        });
+    });
 });

@@ -1,23 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
 :root {
-    --primary-color: #007bff;
-    --background-color: #121212;
-    --text-color: #e0e0e0;
-    --card-bg-color: #1e1e1e;
+    --primary-color: #00aaff;
+    --text-color: #ffffff;
 }
 
 body {
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0;
-    background-color: var(--background-color);
+    background: #1a1a2e;
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460, #e94560, #1a1a2e);
+    background-size: 400% 400%;
     color: var(--text-color);
     line-height: 1.6;
+    overflow-x: hidden;
+    animation: moveGradient 15s ease infinite;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
 }
 
 header {
-    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     color: #fff;
     padding: 1.5rem 0;
     text-align: center;
@@ -25,7 +31,6 @@ header {
     width: 100%;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
 nav ul {
@@ -44,7 +49,7 @@ nav a {
     color: #fff;
     font-weight: 600;
     font-size: 1.1rem;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
 nav a:hover {
@@ -56,23 +61,31 @@ main {
     padding: 8rem 20px 20px 20px;
     max-width: 960px;
     margin: 0 auto;
+    perspective: 1000px;
 }
 
 section {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
     margin-bottom: 40px;
     padding: 40px;
-    background-color: var(--card-bg-color);
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    border-left: 5px solid var(--primary-color);
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition: opacity 0.6s ease-out, transform 0.2s ease-out;
+    transform-style: preserve-3d;
 }
 
 section.visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+section > * {
+    transform: translateZ(20px);
 }
 
 h1, h2 {
@@ -85,9 +98,21 @@ h1 {
 
 h2 {
     font-size: 2rem;
-    border-bottom: 2px solid var(--primary-color);
+    position: relative;
+    border-bottom: none;
     padding-bottom: 10px;
     margin-bottom: 20px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), #e94560);
+    border-radius: 2px;
 }
 
 @media (max-width: 768px) {
@@ -101,7 +126,8 @@ h2 {
     }
 
     main {
-        padding-top: 6rem;
+        /* Adjust padding to account for taller header on mobile */
+        padding-top: 12rem;
     }
 
     section {
@@ -115,4 +141,10 @@ h2 {
     h2 {
         font-size: 1.5rem;
     }
+}
+
+@keyframes moveGradient {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
 }
